@@ -1,0 +1,446 @@
+.vulnerabilities-container {
+  max-width: 1520px;
+  width: 100%;
+  min-width: 0;
+  margin: 0 auto;
+  padding: 24px;
+}
+
+.vulnerabilities-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.vulnerabilities-header h2 {
+  margin: 0 0 4px;
+  color: var(--text-primary);
+  font-size: 24px;
+  letter-spacing: -0.5px;
+}
+
+.vulnerabilities-header p {
+  margin: 0;
+  color: var(--text-muted);
+}
+
+.vulnerability-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.vulnerability-actions button,
+.submit-vulnerability-button,
+.vulnerability-row-actions button,
+.cancel-delete-button,
+.confirm-delete-button {
+  min-height: 38px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border-radius: 8px;
+  font-size: 12.5px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 160ms ease, border-color 160ms ease, color 160ms ease;
+}
+
+.vulnerability-actions button,
+.submit-vulnerability-button {
+  color: var(--accent-contrast);
+  background: var(--accent-primary);
+  border: 1px solid var(--accent-primary);
+}
+
+.vulnerability-actions button:hover,
+.submit-vulnerability-button:hover {
+  color: var(--accent-hover-text);
+  background: var(--accent-hover-bg);
+  border-color: var(--accent-hover-bg);
+}
+
+.vulnerability-actions button:focus-visible,
+.submit-vulnerability-button:focus-visible,
+.vulnerability-row-actions button:focus-visible,
+.vulnerability-close-button:focus-visible,
+.cancel-delete-button:focus-visible,
+.confirm-delete-button:focus-visible {
+  outline: 2px solid var(--accent-primary);
+  outline-offset: 2px;
+}
+
+.vulnerability-summary,
+.vulnerabilities-table-container,
+.vulnerability-form-container {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: 12px;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.14);
+}
+
+.vulnerability-summary {
+  width: 260px;
+  max-width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 24px;
+  padding: 20px;
+  color: var(--accent-primary);
+}
+
+.vulnerability-summary p {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.vulnerability-summary h2 {
+  margin: 4px 0 0;
+  color: var(--text-primary);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 28px;
+  font-variant-numeric: tabular-nums;
+}
+
+.vulnerabilities-table-container {
+  max-width: 100%;
+  padding: 16px;
+  overflow-x: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--bg-elevated) var(--bg-surface);
+}
+
+.vulnerabilities-table-container h3 {
+  margin: 0 0 12px;
+  color: var(--text-primary);
+  font-size: 16px;
+}
+
+.vulnerabilities-table {
+  width: 100%;
+  min-width: 1050px;
+  border-collapse: separate;
+  border-spacing: 0;
+  text-align: left;
+}
+
+.vulnerabilities-table th,
+.vulnerabilities-table td {
+  height: 44px;
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--border-subtle);
+  font-size: 12.5px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.vulnerabilities-table th {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  color: var(--text-muted);
+  background: var(--bg-elevated);
+  font-size: 11.5px;
+  font-weight: 800;
+  letter-spacing: 0.35px;
+  text-transform: uppercase;
+}
+
+.vulnerabilities-table td {
+  color: var(--text-primary);
+}
+
+.vulnerabilities-table tbody tr:hover td {
+  background: rgba(56, 189, 248, 0.055);
+}
+
+.vulnerabilities-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.vulnerabilities-table td:nth-child(1),
+.vulnerabilities-table td:nth-child(5) {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+.vulnerabilities-table th:last-child,
+.vulnerabilities-table td:last-child {
+  text-align: center;
+}
+
+.vulnerability-severity {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+  padding: 3px 8px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 800;
+  border: 1px solid transparent;
+}
+
+.vulnerability-severity.critical {
+  color: var(--status-critical-text);
+  background: var(--status-critical-bg);
+  border-color: var(--status-critical-border);
+}
+
+.vulnerability-severity.high {
+  color: var(--status-high-text);
+  background: var(--status-high-bg);
+  border-color: var(--status-high-border);
+}
+
+.vulnerability-severity.medium {
+  color: var(--status-medium-text);
+  background: var(--status-medium-bg);
+  border-color: var(--status-medium-border);
+}
+
+.vulnerability-severity.low {
+  color: var(--status-low-text);
+  background: var(--status-low-bg);
+  border-color: var(--status-low-border);
+}
+
+.vulnerability-row-actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  white-space: nowrap;
+}
+
+.vulnerability-row-actions button:first-child {
+  color: var(--accent-primary);
+  background: rgba(56, 189, 248, 0.08);
+  border: 1px solid rgba(56, 189, 248, 0.24);
+}
+
+.vulnerability-row-actions button:last-child {
+  color: var(--status-critical-text);
+  background: var(--status-critical-bg);
+  border: 1px solid var(--status-critical-border);
+}
+
+.vulnerability-row-actions button:first-child:hover {
+  color: var(--accent-hover-text);
+  background: var(--accent-primary);
+}
+
+.vulnerability-row-actions button:last-child:hover {
+  color: #ffffff;
+  background: var(--critical-action);
+  border-color: var(--critical-action);
+}
+
+.vulnerability-form-container {
+  margin-bottom: 24px;
+  padding: 24px;
+}
+
+.vulnerability-form-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.vulnerability-form-header h3 {
+  margin: 0;
+  color: var(--text-primary);
+  font-size: 18px;
+}
+
+.vulnerability-close-button {
+  width: 36px;
+  height: 36px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  color: var(--text-muted);
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.vulnerability-form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  min-width: 0;
+}
+
+.vulnerability-form-grid .form-group {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.vulnerability-form-grid .form-group label {
+  color: var(--text-primary);
+  font-size: 12.5px;
+  font-weight: 700;
+}
+
+.vulnerability-form-grid input,
+.vulnerability-form-grid select,
+.vulnerability-form-grid textarea {
+  width: 100%;
+  min-width: 0;
+  min-height: 42px;
+  padding: 10px 12px;
+  color: var(--text-primary);
+  background: var(--bg-input);
+  border: 1px solid var(--border-subtle);
+  border-radius: 8px;
+  outline: none;
+  box-sizing: border-box;
+}
+
+.vulnerability-form-grid textarea {
+  min-height: 96px;
+  resize: vertical;
+}
+
+.vulnerability-form-grid .full-width {
+  grid-column: 1 / -1;
+}
+
+.submit-vulnerability-button {
+  margin-top: 16px;
+}
+
+.vulnerability-success,
+.vulnerability-error {
+  margin-bottom: 16px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  font-size: 12.5px;
+}
+
+.vulnerability-success {
+  color: var(--feedback-success-text);
+  background: var(--feedback-success-bg);
+  border: 1px solid var(--feedback-success-border);
+}
+
+.vulnerability-error {
+  color: var(--feedback-error-text);
+  background: var(--feedback-error-bg);
+  border: 1px solid var(--feedback-error-border);
+}
+
+.delete-modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: rgba(2, 6, 12, 0.78);
+  backdrop-filter: blur(6px);
+}
+
+.delete-modal {
+  width: 100%;
+  max-width: 420px;
+  padding: 24px;
+  text-align: center;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: 12px;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.42);
+}
+
+.delete-modal-icon {
+  width: 56px;
+  height: 56px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 16px;
+  color: var(--status-critical-text);
+  background: var(--status-critical-bg);
+  border: 1px solid var(--status-critical-border);
+  border-radius: 50%;
+}
+
+.delete-modal h3 {
+  margin: 0 0 8px;
+  color: var(--text-primary);
+}
+
+.delete-modal p {
+  color: var(--text-muted);
+}
+
+.delete-modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.cancel-delete-button {
+  color: var(--text-primary);
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
+}
+
+.confirm-delete-button {
+  color: #ffffff;
+  background: var(--critical-action);
+  border: 1px solid var(--critical-action);
+}
+
+@media (max-width: 768px) {
+  .vulnerabilities-container {
+    padding: 16px;
+  }
+
+  .vulnerabilities-header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .vulnerability-actions {
+    width: 100%;
+  }
+
+  .vulnerability-actions button {
+    flex: 1 1 140px;
+  }
+
+  .vulnerability-form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .vulnerability-form-grid .full-width {
+    grid-column: 1;
+  }
+
+  .delete-modal-actions {
+    flex-direction: column-reverse;
+  }
+
+  .delete-modal-actions button {
+    width: 100%;
+  }
+}

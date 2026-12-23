@@ -1,0 +1,691 @@
+.assets-container,
+.vulnerabilities-container,
+.findings-container {
+  max-width: 1520px;
+  width: 100%;
+  min-width: 0;
+  margin: 0 auto;
+  padding: 24px;
+}
+
+.assets-header,
+.vulnerabilities-header,
+.findings-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.assets-header h2,
+.vulnerabilities-header h2,
+.findings-header h2 {
+  margin: 0 0 4px;
+  color: var(--text-primary);
+  font-size: 24px;
+  letter-spacing: -0.5px;
+}
+
+.assets-header p,
+.vulnerabilities-header p,
+.findings-header p {
+  margin: 0;
+  color: var(--text-muted);
+}
+
+.asset-actions,
+.vulnerability-actions,
+.findings-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.asset-actions button,
+.vulnerability-actions button,
+.findings-header-actions button,
+.submit-asset-button,
+.submit-vulnerability-button,
+.save-finding-button,
+.update-finding-button,
+.cancel-finding-button,
+.finding-row-actions button,
+.asset-row-actions button,
+.vulnerability-row-actions button,
+.add-remediation-button,
+.remediation-form-actions button,
+.delete-modal-actions button,
+.delete-finding-actions button {
+  min-height: 38px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border-radius: 8px;
+  font-size: 12.5px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 160ms ease, border-color 160ms ease, color 160ms ease, transform 160ms ease;
+}
+
+.asset-actions button,
+.vulnerability-actions button,
+.findings-header-actions button,
+.submit-asset-button,
+.submit-vulnerability-button,
+.save-finding-button,
+.update-finding-button,
+.add-remediation-button {
+  color: var(--accent-contrast);
+  background: var(--accent-primary);
+  border: 1px solid var(--accent-primary);
+}
+
+.asset-actions button:hover,
+.vulnerability-actions button:hover,
+.findings-header-actions button:hover,
+.submit-asset-button:hover,
+.submit-vulnerability-button:hover,
+.save-finding-button:hover,
+.update-finding-button:hover,
+.add-remediation-button:hover {
+  color: var(--accent-hover-text);
+  background: var(--accent-hover-bg);
+  border-color: var(--accent-hover-bg);
+}
+
+button:focus-visible {
+  outline: 2px solid var(--accent-primary);
+  outline-offset: 2px;
+}
+
+.assets-summary,
+.vulnerability-summary {
+  width: 260px;
+  max-width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 24px;
+  padding: 20px;
+  color: var(--accent-primary);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: 12px;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.14);
+}
+
+.assets-summary p,
+.vulnerability-summary p {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.assets-summary h2,
+.vulnerability-summary h2 {
+  margin: 4px 0 0;
+  color: var(--text-primary);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 28px;
+  font-variant-numeric: tabular-nums;
+}
+
+.assets-table-container,
+.vulnerabilities-table-container,
+.findings-table-container,
+.asset-form-container,
+.vulnerability-form-container,
+.finding-form {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: 12px;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.14);
+}
+
+.assets-table-container,
+.vulnerabilities-table-container,
+.findings-table-container {
+  max-width: 100%;
+  padding: 16px;
+  overflow-x: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--bg-elevated) var(--bg-surface);
+}
+
+.assets-table-container h3,
+.vulnerabilities-table-container h3 {
+  margin: 0 0 12px;
+  color: var(--text-primary);
+  font-size: 16px;
+}
+
+.assets-table,
+.vulnerabilities-table,
+.findings-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  text-align: left;
+}
+
+.assets-table { min-width: 900px; }
+.vulnerabilities-table { min-width: 1050px; }
+.findings-table { min-width: 1100px; }
+
+.assets-table th,
+.assets-table td,
+.vulnerabilities-table th,
+.vulnerabilities-table td,
+.findings-table th,
+.findings-table td {
+  height: 44px;
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--border-subtle);
+  font-size: 12.5px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.assets-table th,
+.vulnerabilities-table th,
+.findings-table th {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  color: var(--text-muted);
+  background: var(--bg-elevated);
+  font-size: 11.5px;
+  font-weight: 800;
+  letter-spacing: 0.35px;
+  text-transform: uppercase;
+}
+
+.assets-table td,
+.vulnerabilities-table td,
+.findings-table td {
+  color: var(--text-primary);
+}
+
+.assets-table tbody tr:hover td,
+.vulnerabilities-table tbody tr:hover td,
+.findings-table tbody tr:hover td {
+  background: rgba(56, 189, 248, 0.055);
+}
+
+.assets-table tbody tr:last-child td,
+.vulnerabilities-table tbody tr:last-child td,
+.findings-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.assets-table td:nth-child(1),
+.assets-table td:nth-child(4),
+.vulnerabilities-table td:nth-child(1),
+.vulnerabilities-table td:nth-child(5),
+.findings-table td:nth-child(1),
+.findings-table td:nth-child(8),
+.findings-table td:nth-child(9),
+.finding-action-placeholder {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+.criticality,
+.vulnerability-severity,
+.finding-severity {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+  padding: 3px 8px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 800;
+  border: 1px solid transparent;
+}
+
+.criticality.critical,
+.vulnerability-severity.critical,
+.finding-severity.critical {
+  color: var(--status-critical-text);
+  background: var(--status-critical-bg);
+  border-color: var(--status-critical-border);
+}
+
+.criticality.high,
+.vulnerability-severity.high,
+.finding-severity.high {
+  color: var(--status-high-text);
+  background: var(--status-high-bg);
+  border-color: var(--status-high-border);
+}
+
+.criticality.medium,
+.vulnerability-severity.medium,
+.finding-severity.medium {
+  color: var(--status-medium-text);
+  background: var(--status-medium-bg);
+  border-color: var(--status-medium-border);
+}
+
+.criticality.low,
+.vulnerability-severity.low,
+.finding-severity.low {
+  color: var(--status-low-text);
+  background: var(--status-low-bg);
+  border-color: var(--status-low-border);
+}
+
+.asset-row-actions,
+.vulnerability-row-actions,
+.finding-row-actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  white-space: nowrap;
+}
+
+.assets-table th:last-child,
+.assets-table td:last-child,
+.vulnerabilities-table th:last-child,
+.vulnerabilities-table td:last-child,
+.findings-table th:last-child,
+.findings-table td:last-child {
+  text-align: center;
+}
+
+.edit-asset-button,
+.delete-asset-button,
+.edit-finding-button,
+.history-finding-button,
+.delete-finding-button,
+.vulnerability-row-actions button {
+  border: 1px solid var(--border-subtle);
+}
+
+.edit-asset-button,
+.edit-finding-button,
+.history-finding-button,
+.vulnerability-row-actions button:first-child {
+  color: var(--accent-primary);
+  background: rgba(56, 189, 248, 0.08);
+  border-color: rgba(56, 189, 248, 0.24);
+}
+
+.delete-asset-button,
+.delete-finding-button,
+.vulnerability-row-actions button:last-child {
+  color: var(--status-critical-text);
+  background: var(--status-critical-bg);
+  border-color: var(--status-critical-border);
+}
+
+.edit-asset-button:hover,
+.edit-finding-button:hover,
+.history-finding-button:hover,
+.vulnerability-row-actions button:first-child:hover {
+  color: var(--accent-hover-text);
+  background: var(--accent-primary);
+}
+
+.delete-asset-button:hover,
+.delete-finding-button:hover,
+.vulnerability-row-actions button:last-child:hover {
+  color: #ffffff;
+  background: var(--critical-action);
+  border-color: var(--critical-action);
+}
+
+.asset-form-container,
+.vulnerability-form-container,
+.finding-form {
+  margin-bottom: 24px;
+  padding: 24px;
+}
+
+.asset-form-header,
+.vulnerability-form-header,
+.finding-form-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.asset-form-header h3,
+.vulnerability-form-header h3,
+.finding-form-header h3 {
+  margin: 0;
+  color: var(--text-primary);
+  font-size: 18px;
+}
+
+.close-button,
+.vulnerability-close-button,
+.close-finding-form,
+.history-modal-header button {
+  width: 36px;
+  height: 36px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  color: var(--text-muted);
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.asset-form-grid,
+.vulnerability-form-grid,
+.finding-form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  min-width: 0;
+}
+
+.asset-form-grid .form-group,
+.vulnerability-form-grid .form-group,
+.finding-form-group,
+.remediation-form-group {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.asset-form-grid .form-group label,
+.vulnerability-form-grid .form-group label,
+.finding-form-group label,
+.remediation-form-group label {
+  color: var(--text-primary);
+  font-size: 12.5px;
+  font-weight: 700;
+}
+
+.asset-form-grid input,
+.asset-form-grid select,
+.vulnerability-form-grid input,
+.vulnerability-form-grid select,
+.vulnerability-form-grid textarea,
+.finding-form-grid input,
+.finding-form-grid select,
+.finding-form-grid textarea,
+.remediation-form-group input,
+.remediation-form-group select,
+.remediation-form-group textarea {
+  width: 100%;
+  min-width: 0;
+  min-height: 42px;
+  padding: 10px 12px;
+  color: var(--text-primary);
+  background: var(--bg-input);
+  border: 1px solid var(--border-subtle);
+  border-radius: 8px;
+  outline: none;
+  box-sizing: border-box;
+}
+
+.vulnerability-form-grid textarea,
+.finding-form-grid textarea,
+.remediation-form-group textarea {
+  min-height: 96px;
+  resize: vertical;
+}
+
+.vulnerability-form-grid .full-width,
+.finding-form-group:has(textarea) {
+  grid-column: 1 / -1;
+}
+
+.submit-asset-button,
+.submit-vulnerability-button {
+  margin-top: 16px;
+}
+
+.assets-error,
+.vulnerability-error,
+.findings-error {
+  color: var(--feedback-error-text);
+  background: var(--feedback-error-bg);
+  border: 1px solid var(--feedback-error-border);
+}
+
+.assets-success,
+.vulnerability-success,
+.findings-success {
+  color: var(--feedback-success-text);
+  background: var(--feedback-success-bg);
+  border: 1px solid var(--feedback-success-border);
+}
+
+.assets-error,
+.assets-success,
+.vulnerability-error,
+.vulnerability-success,
+.findings-error,
+.findings-success {
+  margin-bottom: 16px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  font-size: 12.5px;
+}
+
+.finding-form-actions,
+.remediation-form-actions,
+.delete-modal-actions,
+.delete-finding-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.cancel-finding-button,
+.cancel-delete-button,
+.cancel-delete-finding,
+.remediation-form-actions button:first-child {
+  color: var(--text-primary);
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
+}
+
+.confirm-delete-button,
+.confirm-delete-finding {
+  color: #ffffff;
+  background: var(--status-critical);
+  border: 1px solid var(--status-critical);
+}
+
+.delete-modal-overlay,
+.delete-finding-overlay,
+.history-modal-overlay,
+.finding-form-overlay {
+  width: 100%;
+}
+
+.delete-modal-overlay,
+.delete-finding-overlay,
+.history-modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: rgba(2, 6, 12, 0.78);
+  backdrop-filter: blur(6px);
+}
+
+.delete-modal,
+.delete-finding-modal,
+.history-modal {
+  width: 100%;
+  max-width: 420px;
+  max-height: calc(100vh - 48px);
+  overflow-y: auto;
+  padding: 24px;
+  text-align: center;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: 12px;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.42);
+}
+
+.history-modal {
+  max-width: 650px;
+  text-align: left;
+}
+
+.delete-modal-icon,
+.delete-finding-icon {
+  width: 56px;
+  height: 56px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 16px;
+  color: var(--status-critical-text);
+  background: var(--status-critical-bg);
+  border: 1px solid var(--status-critical-border);
+  border-radius: 50%;
+}
+
+.delete-modal h3,
+.delete-finding-modal h3,
+.history-modal h3 {
+  margin: 0 0 8px;
+  color: var(--text-primary);
+}
+
+.delete-modal p,
+.delete-finding-modal p,
+.history-modal-header p {
+  color: var(--text-muted);
+}
+
+.history-modal-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 16px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.history-modal-content {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.history-item,
+.remediation-action-form {
+  padding: 16px;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
+  border-left: 3px solid var(--accent-primary);
+  border-radius: 8px;
+}
+
+.history-item h4,
+.remediation-action-form h4 {
+  margin: 0 0 8px;
+  color: var(--text-primary);
+}
+
+.history-item > p,
+.history-item-details {
+  color: var(--text-muted);
+  font-size: 12.5px;
+}
+
+.history-item-details {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+.findings-loading,
+.findings-empty {
+  min-height: 180px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-muted);
+}
+
+@media (max-width: 1024px) {
+  .asset-form-grid,
+  .vulnerability-form-grid,
+  .finding-form-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 768px) {
+  .assets-container,
+  .vulnerabilities-container,
+  .findings-container {
+    padding: 16px;
+  }
+
+  .assets-header,
+  .vulnerabilities-header,
+  .findings-header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .asset-actions,
+  .vulnerability-actions,
+  .findings-header-actions {
+    width: 100%;
+    flex-wrap: wrap;
+  }
+
+  .asset-actions button,
+  .vulnerability-actions button,
+  .findings-header-actions button {
+    flex: 1 1 140px;
+  }
+
+  .asset-form-grid,
+  .vulnerability-form-grid,
+  .finding-form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .vulnerability-form-grid .full-width,
+  .finding-form-group:has(textarea) {
+    grid-column: 1;
+  }
+
+  .delete-modal-actions,
+  .delete-finding-actions,
+  .finding-form-actions,
+  .remediation-form-actions {
+    flex-direction: column-reverse;
+  }
+
+  .delete-modal-actions button,
+  .delete-finding-actions button,
+  .finding-form-actions button,
+  .remediation-form-actions button {
+    width: 100%;
+  }
+}

@@ -1,0 +1,583 @@
+.findings-container {
+  max-width: 1520px;
+  width: 100%;
+  min-width: 0;
+  margin: 0 auto;
+  padding: 24px;
+}
+
+.findings-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.findings-header h2 {
+  margin: 0 0 4px;
+  color: var(--text-primary);
+  font-size: 24px;
+  letter-spacing: -0.5px;
+}
+
+.findings-header p {
+  margin: 0;
+  color: var(--text-muted);
+}
+
+.findings-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.findings-header-actions button,
+.finding-row-actions button,
+.save-finding-button,
+.update-finding-button,
+.cancel-finding-button,
+.add-remediation-button,
+.remediation-form-actions button,
+.cancel-delete-finding,
+.confirm-delete-finding {
+  min-height: 38px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border-radius: 8px;
+  font-size: 12.5px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 160ms ease, border-color 160ms ease, color 160ms ease;
+}
+
+.findings-header-actions button,
+.save-finding-button,
+.update-finding-button,
+.add-remediation-button {
+  color: var(--accent-contrast);
+  background: var(--accent-primary);
+  border: 1px solid var(--accent-primary);
+}
+
+.findings-header-actions button:hover,
+.save-finding-button:hover,
+.update-finding-button:hover,
+.add-remediation-button:hover {
+  color: var(--accent-hover-text);
+  background: var(--accent-hover-bg);
+  border-color: var(--accent-hover-bg);
+}
+
+button:focus-visible,
+.finding-form input:focus-visible,
+.finding-form select:focus-visible,
+.finding-form textarea:focus-visible,
+.remediation-action-form input:focus-visible,
+.remediation-action-form select:focus-visible,
+.remediation-action-form textarea:focus-visible {
+  outline: 2px solid var(--accent-primary);
+  outline-offset: 2px;
+}
+
+.findings-error,
+.findings-success {
+  margin-bottom: 16px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  font-size: 12.5px;
+}
+
+.findings-error {
+  color: var(--feedback-error-text);
+  background: var(--feedback-error-bg);
+  border: 1px solid var(--feedback-error-border);
+}
+
+.findings-success {
+  color: var(--feedback-success-text);
+  background: var(--feedback-success-bg);
+  border: 1px solid var(--feedback-success-border);
+}
+
+.findings-summary {
+  width: 260px;
+  max-width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 24px;
+  padding: 20px;
+  color: var(--accent-primary);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: 12px;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.14);
+}
+
+.findings-summary p {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.findings-summary h2 {
+  margin: 4px 0 0;
+  color: var(--text-primary);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 28px;
+  font-variant-numeric: tabular-nums;
+}
+
+.findings-table-container,
+.finding-form,
+.history-modal,
+.delete-finding-modal {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: 12px;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.14);
+}
+
+.findings-table-container {
+  max-width: 100%;
+  width: 100%;
+  padding: 16px;
+  overflow-x: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--bg-elevated) var(--bg-surface);
+}
+
+.findings-table {
+  width: 100%;
+  min-width: 1100px;
+  border-collapse: separate;
+  border-spacing: 0;
+  text-align: left;
+}
+
+.findings-table th,
+.findings-table td {
+  height: 44px;
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--border-subtle);
+  font-size: 12.5px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.findings-table th {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  color: var(--text-muted);
+  background: var(--bg-elevated);
+  font-size: 11.5px;
+  font-weight: 800;
+  letter-spacing: 0.35px;
+  text-transform: uppercase;
+}
+
+.findings-table td {
+  color: var(--text-primary);
+}
+
+.findings-table tbody tr:hover td {
+  background: rgba(56, 189, 248, 0.055);
+}
+
+.findings-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.findings-table td:nth-child(1),
+.findings-table td:nth-child(8),
+.findings-table td:nth-child(9),
+.finding-action-placeholder {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+.findings-table th:last-child,
+.findings-table td:last-child {
+  text-align: center;
+  vertical-align: middle;
+}
+
+.finding-severity {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+  padding: 3px 8px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 800;
+  border: 1px solid transparent;
+}
+
+.finding-severity.critical {
+  color: var(--status-critical-text);
+  background: var(--status-critical-bg);
+  border-color: var(--status-critical-border);
+}
+
+.finding-severity.high {
+  color: var(--status-high-text);
+  background: var(--status-high-bg);
+  border-color: var(--status-high-border);
+}
+
+.finding-severity.medium {
+  color: var(--status-medium-text);
+  background: var(--status-medium-bg);
+  border-color: var(--status-medium-border);
+}
+
+.finding-severity.low {
+  color: var(--status-low-text);
+  background: var(--status-low-bg);
+  border-color: var(--status-low-border);
+}
+
+.findings-loading,
+.findings-empty {
+  min-height: 180px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-muted);
+}
+
+.finding-action-placeholder {
+  color: var(--text-muted);
+  font-size: 12px;
+}
+
+.finding-row-actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  white-space: nowrap;
+}
+
+.edit-finding-button,
+.history-finding-button {
+  color: var(--accent-primary);
+  background: rgba(56, 189, 248, 0.08);
+  border: 1px solid rgba(56, 189, 248, 0.24);
+}
+
+.history-finding-button {
+  color: var(--action-history-text);
+  background: var(--action-history-bg);
+  border-color: var(--action-history-border);
+}
+
+.delete-finding-button {
+  color: var(--status-critical-text);
+  background: var(--status-critical-bg);
+  border: 1px solid var(--status-critical-border);
+}
+
+.edit-finding-button:hover {
+  color: var(--accent-hover-text);
+  background: var(--accent-primary);
+}
+
+.history-finding-button:hover {
+  color: var(--action-history-hover-text);
+  background: var(--action-history-hover-bg);
+  border-color: var(--action-history-hover-bg);
+}
+
+.delete-finding-button:hover {
+  color: #ffffff;
+  background: var(--critical-action);
+  border-color: var(--critical-action);
+}
+
+.finding-form-overlay {
+  width: 100%;
+  margin-bottom: 24px;
+}
+
+.finding-form {
+  width: 100%;
+  max-width: 100%;
+  padding: 24px;
+}
+
+.finding-form-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.finding-form-header h3 {
+  margin: 0;
+  color: var(--text-primary);
+  font-size: 18px;
+}
+
+.close-finding-form {
+  width: 36px;
+  height: 36px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  color: var(--text-muted);
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.finding-form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  min-width: 0;
+}
+
+.finding-form-group,
+.remediation-form-group {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.finding-form-group label,
+.remediation-form-group label {
+  color: var(--text-primary);
+  font-size: 12.5px;
+  font-weight: 700;
+}
+
+.finding-form-grid input,
+.finding-form-grid select,
+.finding-form-grid textarea,
+.remediation-form-group input,
+.remediation-form-group select,
+.remediation-form-group textarea {
+  width: 100%;
+  min-width: 0;
+  min-height: 42px;
+  padding: 10px 12px;
+  color: var(--text-primary);
+  background: var(--bg-input);
+  border: 1px solid var(--border-subtle);
+  border-radius: 8px;
+  outline: none;
+  box-sizing: border-box;
+}
+
+.finding-form-grid textarea,
+.remediation-form-group textarea {
+  min-height: 96px;
+  resize: vertical;
+}
+
+.finding-form-group:has(textarea) {
+  grid-column: 1 / -1;
+}
+
+.finding-form-actions,
+.remediation-form-actions,
+.delete-finding-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.cancel-finding-button,
+.remediation-form-actions button:first-child,
+.cancel-delete-finding {
+  color: var(--text-primary);
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
+}
+
+.confirm-delete-finding {
+  color: #ffffff;
+  background: var(--critical-action);
+  border: 1px solid var(--critical-action);
+}
+
+.history-modal-overlay,
+.delete-finding-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: rgba(2, 6, 12, 0.78);
+  backdrop-filter: blur(6px);
+}
+
+.history-modal {
+  width: 100%;
+  max-width: 650px;
+  max-height: calc(100vh - 48px);
+  overflow-y: auto;
+  padding: 24px;
+}
+
+.history-modal-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 16px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.history-modal-header h3 {
+  margin: 0 0 4px;
+  color: var(--text-primary);
+  font-size: 20px;
+}
+
+.history-modal-header p {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: 12.5px;
+}
+
+.history-modal-header button {
+  width: 36px;
+  height: 36px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  color: var(--text-muted);
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.history-modal-content {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.history-item,
+.remediation-action-form {
+  padding: 16px;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
+  border-left: 3px solid var(--accent-primary);
+  border-radius: 8px;
+}
+
+.history-item h4,
+.remediation-action-form h4 {
+  margin: 0 0 8px;
+  color: var(--text-primary);
+  font-size: 15px;
+}
+
+.history-item > p,
+.history-item-details {
+  color: var(--text-muted);
+  font-size: 12.5px;
+}
+
+.history-item-details {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+.remediation-form-group {
+  margin-bottom: 12px;
+}
+
+.delete-finding-modal {
+  width: 100%;
+  max-width: 420px;
+  padding: 24px;
+  text-align: center;
+}
+
+.delete-finding-icon {
+  width: 56px;
+  height: 56px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 16px;
+  color: var(--status-critical-text);
+  background: var(--status-critical-bg);
+  border: 1px solid var(--status-critical-border);
+  border-radius: 50%;
+}
+
+.delete-finding-modal h3 {
+  margin: 0 0 8px;
+  color: var(--text-primary);
+}
+
+.delete-finding-modal p {
+  color: var(--text-muted);
+}
+
+@media (max-width: 768px) {
+  .findings-container {
+    padding: 16px;
+  }
+
+  .findings-header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .findings-header-actions {
+    width: 100%;
+    flex-wrap: wrap;
+  }
+
+  .findings-header-actions button {
+    flex: 1 1 140px;
+  }
+
+  .finding-form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .finding-form-group:has(textarea) {
+    grid-column: 1;
+  }
+
+  .finding-form-actions,
+  .remediation-form-actions,
+  .delete-finding-actions {
+    flex-direction: column-reverse;
+  }
+
+  .finding-form-actions button,
+  .remediation-form-actions button,
+  .delete-finding-actions button {
+    width: 100%;
+  }
+}
